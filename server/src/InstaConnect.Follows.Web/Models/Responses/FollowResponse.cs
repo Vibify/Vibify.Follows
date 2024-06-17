@@ -1,6 +1,6 @@
 ﻿namespace InstaConnect.Follows.Web.Models.Responses;
 
-public class FollowViewModel
+public class FollowResponse
 {
     public string Id { get; set; }
 
