@@ -2,7 +2,7 @@
 
 namespace InstaConnect.Follows.Web.Models.Requests.Follows;
 
-public class GetFollowByIdRequestModel
+public class DeleteFollowRequest
 {
     [FromRoute]
     public string Id { get; set; }

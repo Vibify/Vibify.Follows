@@ -1,6 +1,6 @@
 ﻿namespace InstaConnect.Follows.Business.Models;
 
-public class FollowViewDTO
+public class FollowViewModel
 {
     public string Id { get; set; }
 

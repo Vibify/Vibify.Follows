@@ -1,6 +1,6 @@
 ﻿namespace InstaConnect.Follows.Web.Models.Requests.Follows;
 
-public class AddFollowRequestModel
+public class AddFollowRequest
 {
     public string FollowingId { get; set; }
 }
