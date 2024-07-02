@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace InstaConnect.Follows.Web.Read.Models.Requests.Follows;
 
-public class GetFollowCollectionRequest : CollectionRequest
+public class GetAllFilteredFollowsRequest : CollectionRequest
 {
     [FromQuery(Name = "followerName")]
     public string FollowerName { get; set; } = string.Empty;
