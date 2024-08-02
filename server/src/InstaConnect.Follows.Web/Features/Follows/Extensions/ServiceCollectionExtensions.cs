@@ -1,4 +1,4 @@
-﻿namespace InstaConnect.Follows.Web.Features.Extensions;
+﻿namespace InstaConnect.Follows.Web.Features.Follows.Extensions;
 
 internal static class ServiceCollectionExtensions
 {
