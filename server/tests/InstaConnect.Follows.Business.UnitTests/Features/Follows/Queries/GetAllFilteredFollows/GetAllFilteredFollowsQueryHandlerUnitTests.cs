@@ -35,10 +35,10 @@ public class GetAllFilteredFollowsQueryHandlerUnitTests : BaseFollowUnitTest
             ValidPageSizeValue);
 
         Expression<Func<Follow, bool>> expectedExpression = f =>
-             (string.IsNullOrEmpty(ValidFollowCurrentUserId) || f.FollowerId == ValidFollowCurrentUserId) &&
-             (string.IsNullOrEmpty(ValidUserName) || f.Follower!.UserName == ValidUserName) &&
-             (string.IsNullOrEmpty(ValidFollowFollowingId) || f.FollowingId == ValidFollowFollowingId) &&
-             (string.IsNullOrEmpty(ValidUserName) || f.Following!.UserName == ValidUserName);
+             (string.IsNullOrEmpty(ValidFollowCurrentUserId) || f.FollowerId.Equals(ValidFollowCurrentUserId)) &&
+             (string.IsNullOrEmpty(ValidUserName) || f.Follower!.UserName.Equals(ValidUserName)) &&
+             (string.IsNullOrEmpty(ValidFollowFollowingId) || f.FollowingId.Equals(ValidFollowFollowingId)) &&
+             (string.IsNullOrEmpty(ValidUserName) || f.Following!.UserName.Equals(ValidUserName));
 
         // Act
         await _queryHandler.Handle(query, CancellationToken);

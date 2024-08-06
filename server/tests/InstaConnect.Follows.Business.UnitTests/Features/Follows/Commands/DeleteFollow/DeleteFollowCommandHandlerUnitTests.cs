@@ -71,7 +71,7 @@ public class DeleteFollowCommandHandlerUnitTests : BaseFollowUnitTest
     }
 
     [Fact]
-    public async Task Handle_ShouldDeleteMessageFromRepository_WhenMessageIdIsValid()
+    public async Task Handle_ShouldDeleteFollowFromRepository_WhenFollowIdIsValid()
     {
         // Arrange
         var command = new DeleteFollowCommand(
@@ -91,7 +91,7 @@ public class DeleteFollowCommandHandlerUnitTests : BaseFollowUnitTest
     }
 
     [Fact]
-    public async Task Handle_ShouldCallSaveChangesAsync_WhenMessageIdIsValid()
+    public async Task Handle_ShouldCallSaveChangesAsync_WhenFollowIdIsValid()
     {
         // Arrange
         var command = new DeleteFollowCommand(
