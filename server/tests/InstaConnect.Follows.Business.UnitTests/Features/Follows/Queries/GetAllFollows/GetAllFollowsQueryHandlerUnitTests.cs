@@ -38,7 +38,7 @@ public class GetAllFollowsQueryHandlerUnitTests : BaseFollowUnitTest
         // Assert
         await FollowReadRepository
             .Received(1)
-            .GetAllAsync(Arg.Is<CollectionReadQuery>(m => m.Page == ValidPageValue &&
+            .GetAllAsync(Arg.Is<FollowCollectionReadQuery>(m => m.Page == ValidPageValue &&
                                                                  m.PageSize == ValidPageSizeValue &&
                                                                  m.SortOrder == ValidSortOrderProperty &&
                                                                  m.SortPropertyName == ValidSortPropertyName), CancellationToken);
