@@ -1,4 +1,4 @@
-﻿namespace InstaConnect.Follows.Business.Features.Follows.Utilities;
+﻿namespace InstaConnect.Follows.Common.Features.Follows.Utilities;
 
 public class FollowBusinessConfigurations
 {
