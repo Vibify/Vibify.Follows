@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -8,10 +8,6 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
-
-  <ItemGroup>
-    <None Remove="Features\Follows\Utilities\BaseFollowUnitTest.cs~RF15ecc33.TMP" />
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.2">
@@ -28,8 +24,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\src\Services\Follows\InstaConnect.Follows.Common\InstaConnect.Follows.Common.csproj" />
-    <ProjectReference Include="..\..\..\..\src\Services\Follows\InstaConnect.Follows.Web\InstaConnect.Follows.Web.csproj" />
-    <ProjectReference Include="..\..\Shared\InstaConnect.Shared.Web.UnitTests\InstaConnect.Shared.Web.UnitTests.csproj" />
+    <ProjectReference Include="..\..\..\..\src\Services\Follows\InstaConnect.Follows.Presentation\InstaConnect.Follows.Presentation.csproj" />
+    <ProjectReference Include="..\..\Shared\InstaConnect.Shared.Application.IntegrationTests\InstaConnect.Shared.Application.IntegrationTests.csproj" />
   </ItemGroup>
 
   <ItemGroup>
