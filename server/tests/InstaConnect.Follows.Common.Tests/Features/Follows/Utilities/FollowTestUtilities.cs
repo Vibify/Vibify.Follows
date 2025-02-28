@@ -1,4 +1,4 @@
-﻿namespace InstaConnect.Follows.Common.Features.Follows.Utilities;
+﻿namespace InstaConnect.Follows.Common.Tests.Features.Follows.Utilities;
 
 public class FollowTestUtilities : SharedTestUtilities
 {
