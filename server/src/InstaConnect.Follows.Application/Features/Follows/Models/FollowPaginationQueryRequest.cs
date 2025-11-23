@@ -1,5 +1,5 @@
 ﻿namespace InstaConnect.Follows.Application.Features.Follows.Models;
 
-public record FollowQueryPagination(
+public record FollowPaginationQueryRequest(
     int Page,
     int PageSize);

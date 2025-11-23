@@ -2,6 +2,6 @@
 
 namespace InstaConnect.Follows.Application.Features.Follows.Models;
 
-public record FollowByFollowerQuerySorting(
+public record FollowByFollowerSortingQueryRequest(
     CommonSortOrder Order,
     FollowByFollowerSortProperty Property);

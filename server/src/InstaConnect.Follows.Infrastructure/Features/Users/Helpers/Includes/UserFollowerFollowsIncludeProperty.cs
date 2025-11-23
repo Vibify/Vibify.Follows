@@ -4,16 +4,16 @@ using MongoDB.Driver;
 
 namespace InstaConnect.Follows.Infrastructure.Features.Users.Helpers.Includes;
 
-public class UserFollowsIncludeProperty : IUserIncludeProperty
+public class UserFollowerFollowsIncludeProperty : IUserIncludeProperty
 {
     private readonly IFollowsContext _followsContext;
 
-    public UserFollowsIncludeProperty(IFollowsContext followsContext)
+    public UserFollowerFollowsIncludeProperty(IFollowsContext followsContext)
     {
         _followsContext = followsContext;
     }
 
-    public UserIncludeProperty IncludeProperty => UserIncludeProperty.Follows;
+    public UserIncludeProperty IncludeProperty => UserIncludeProperty.FollowerFollows;
 
     public IAggregateFluent<User> Include(IAggregateFluent<User> pipeline)
     {
@@ -21,8 +21,8 @@ public class UserFollowsIncludeProperty : IUserIncludeProperty
             .Lookup<User, Follow, User>(
                 _followsContext.Follows,
                 p => p.Id,
-                l => l.FollowerId,
-                p => p.Follows
+                l => l.Id.FollowerId,
+                p => p.FollowerFollows
             );
     }
 }
