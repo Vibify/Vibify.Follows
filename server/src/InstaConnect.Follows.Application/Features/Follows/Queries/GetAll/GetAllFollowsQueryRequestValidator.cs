@@ -1,8 +1,8 @@
-﻿namespace InstaConnect.Follows.Application.Features.Follows.Queries.GetAllForFollower;
+﻿namespace InstaConnect.Follows.Application.Features.Follows.Queries.GetAll;
 
-public class GetAllFollowsForFollowerQueryRequestValidator : AbstractValidator<GetAllFollowsForFollowerQueryRequest>
+public class GetAllFollowsQueryRequestValidator : AbstractValidator<GetAllFollowsQueryRequest>
 {
-    public GetAllFollowsForFollowerQueryRequestValidator()
+    public GetAllFollowsQueryRequestValidator()
     {
         RuleFor(c => c.FollowerId)
             .NotEmptyWithMessage()

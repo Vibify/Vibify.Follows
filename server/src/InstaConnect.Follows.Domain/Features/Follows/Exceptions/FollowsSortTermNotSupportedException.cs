@@ -2,14 +2,14 @@
 
 namespace InstaConnect.Follows.Domain.Features.Follows.Exceptions;
 
-public class FollowForFollowingSortTermNotSupportedException : BadRequestException
+public class FollowsSortTermNotSupportedException : BadRequestException
 {
-    public FollowForFollowingSortTermNotSupportedException(FollowsForFollowingSortTerm sortTerm)
+    public FollowsSortTermNotSupportedException(FollowsSortTerm sortTerm)
         : base(FollowExceptionErrorMessages.GetSortTermNotSupportedMessage(sortTerm))
     {
     }
 
-    public FollowForFollowingSortTermNotSupportedException(FollowsForFollowingSortTerm sortTerm, Exception exception)
+    public FollowsSortTermNotSupportedException(FollowsSortTerm sortTerm, Exception exception)
         : base(FollowExceptionErrorMessages.GetSortTermNotSupportedMessage(sortTerm), exception)
     {
     }

@@ -1,5 +1,5 @@
 ﻿namespace InstaConnect.Follows.Domain.Features.Follows.Models.Requests;
 
-public record FollowsForFollowerFilterQuery(
+public record FollowsFilterQuery(
     UserId FollowerId,
     Name FollowingName);

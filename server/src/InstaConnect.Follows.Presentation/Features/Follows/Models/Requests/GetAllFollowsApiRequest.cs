@@ -7,11 +7,11 @@ using InstaConnect.Follows.Presentation.Features.Users.Utilities;
 
 namespace InstaConnect.Follows.Presentation.Features.Follows.Models.Requests;
 
-public record GetAllFollowsForFollowerApiRequest(
+public record GetAllFollowsApiRequest(
     [FromRoute] string FollowerId,
     [FromClaim(ClaimTypes.NameIdentifier)] string CurrentUserId,
     [FromQuery] string FollowingName = UserDefaultValues.Name,
     [FromQuery] CommonSortOrder SortOrder = CommonDefaultValues.SortOrder,
-    [FromQuery] FollowsForFollowerSortTerm SortTerm = FollowDefaultValues.ByFollowerSortProperty,
+    [FromQuery] FollowsSortTerm SortTerm = FollowDefaultValues.ByFollowerSortTerm,
     [FromQuery] int Page = FollowDefaultValues.Page,
-    [FromQuery] int PageSize = FollowDefaultValues.PageSize) : ISortableApiRequest<FollowsForFollowerSortTerm>, IPaginatableApiRequest, ICurrentUserableApiRequest;
+    [FromQuery] int PageSize = FollowDefaultValues.PageSize) : ISortableApiRequest<FollowsSortTerm>, IPaginatableApiRequest, ICurrentUserableApiRequest;
