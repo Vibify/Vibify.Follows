@@ -5,9 +5,9 @@ using InstaConnect.Follows.Domain.Tests.Features.Follows.Builders;
 using InstaConnect.Follows.Domain.Tests.Features.Follows.Utilities;
 using InstaConnect.Follows.Domain.Tests.Unit.Features.Follows.Utilities;
 
-namespace InstaConnect.Follows.Domain.Tests.Unit.Features.Follows.Queries;
+namespace InstaConnect.Follows.Domain.Tests.Unit.Features.Follows.Services;
 
-public class GetAllFollowsUnitTests : BaseFollowDomainQueryUnitTest
+public class GetAllFollowsServiceUnitTests : BaseFollowDomainQueryUnitTest
 {
 	private readonly GetAllFollowsQueryBuilderFactory _queryBuilderFactory;
 	private readonly GetAllFollowsQueryBuilder _queryBuilder;
@@ -15,7 +15,7 @@ public class GetAllFollowsUnitTests : BaseFollowDomainQueryUnitTest
 
 	private readonly FollowQueryService _service;
 
-	public GetAllFollowsUnitTests()
+	public GetAllFollowsServiceUnitTests()
 	{
 		_queryBuilderFactory = new();
 		_queryBuilder = _queryBuilderFactory.Create(Follow);

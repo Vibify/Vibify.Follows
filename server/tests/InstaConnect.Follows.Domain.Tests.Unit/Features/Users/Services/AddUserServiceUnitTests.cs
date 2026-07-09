@@ -5,9 +5,9 @@ using InstaConnect.Follows.Domain.Tests.Features.Users.Builders;
 using InstaConnect.Follows.Domain.Tests.Features.Users.Utilities;
 using InstaConnect.Follows.Domain.Tests.Unit.Features.Users.Utilities;
 
-namespace InstaConnect.Follows.Domain.Tests.Unit.Features.Users.Commands;
+namespace InstaConnect.Follows.Domain.Tests.Unit.Features.Users.Services;
 
-public class AddUserUnitTests : BaseUserDomainCommandUnitTest
+public class AddUserServiceUnitTests : BaseUserDomainCommandUnitTest
 {
 	private readonly AddUserCommandBuilderFactory _commandBuilderFactory;
 	private readonly AddUserCommandBuilder _commandBuilder;
@@ -15,7 +15,7 @@ public class AddUserUnitTests : BaseUserDomainCommandUnitTest
 
 	private readonly UserCommandService _service;
 
-	public AddUserUnitTests()
+	public AddUserServiceUnitTests()
 	{
 		_commandBuilderFactory = new();
 		_commandBuilder = _commandBuilderFactory.Create();

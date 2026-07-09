@@ -5,9 +5,9 @@ using InstaConnect.Follows.Domain.Tests.Features.Follows.Builders;
 using InstaConnect.Follows.Domain.Tests.Features.Follows.Utilities;
 using InstaConnect.Follows.Domain.Tests.Unit.Features.Follows.Utilities;
 
-namespace InstaConnect.Follows.Domain.Tests.Unit.Features.Follows.Commands;
+namespace InstaConnect.Follows.Domain.Tests.Unit.Features.Follows.Services;
 
-public class AddFollowUnitTests : BaseFollowDomainCommandUnitTest
+public class AddFollowServiceUnitTests : BaseFollowDomainCommandUnitTest
 {
 	private readonly AddFollowCommandBuilderFactory _commandBuilderFactory;
 	private readonly AddFollowCommandBuilder _commandBuilder;
@@ -15,7 +15,7 @@ public class AddFollowUnitTests : BaseFollowDomainCommandUnitTest
 
 	private readonly FollowCommandService _service;
 
-	public AddFollowUnitTests()
+	public AddFollowServiceUnitTests()
 	{
 		_commandBuilderFactory = new();
 		_commandBuilder = _commandBuilderFactory.Create(Follower, Following);

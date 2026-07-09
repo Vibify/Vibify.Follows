@@ -8,9 +8,9 @@ using InstaConnect.Follows.Domain.Tests.Unit.Features.Users.Utilities;
 using InstaConnect.Follows.Tests.Features.Users.DataAttributes.Email;
 using InstaConnect.Follows.Tests.Features.Users.DataAttributes.Name;
 
-namespace InstaConnect.Follows.Domain.Tests.Unit.Features.Users.Commands;
+namespace InstaConnect.Follows.Domain.Tests.Unit.Features.Users.Services;
 
-public class UpdateUserUnitTests : BaseUserDomainCommandUnitTest
+public class UpdateUserServiceUnitTests : BaseUserDomainCommandUnitTest
 {
 	private readonly UpdateUserCommandBuilderFactory _commandBuilderFactory;
 	private readonly UpdateUserCommandBuilder _commandBuilder;
@@ -18,7 +18,7 @@ public class UpdateUserUnitTests : BaseUserDomainCommandUnitTest
 
 	private readonly UserCommandService _service;
 
-	public UpdateUserUnitTests()
+	public UpdateUserServiceUnitTests()
 	{
 		_commandBuilderFactory = new();
 		_commandBuilder = _commandBuilderFactory.Create(User);
