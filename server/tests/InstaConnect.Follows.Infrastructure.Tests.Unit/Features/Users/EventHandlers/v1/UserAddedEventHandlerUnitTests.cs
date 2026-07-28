@@ -1,14 +1,16 @@
+using InstaConnect.Common.Infrastructure.Tests.Features.Utilities;
+
 namespace InstaConnect.Follows.Infrastructure.Tests.Unit.Features.Users.EventHandlers.v1;
 
-public class DeleteUserEventHandlerUnitTests : BaseUserPresentationCommandUnitTest
+public class UserAddedEventHandlerUnitTests : BaseUserPresentationCommandUnitTest
 {
-	private readonly UserDeletedEventRequestBuilderFactory _requestBuilderFactory;
-	private readonly UserDeletedEventRequestBuilder _requestBuilder;
-	private readonly UserDeletedEventRequest _request;
+	private readonly UserAddedEventRequestBuilderFactory _requestBuilderFactory;
+	private readonly UserAddedEventRequestBuilder _requestBuilder;
+	private readonly UserAddedEventRequest _request;
 
-	private readonly UserDeletedEventHandler _handler;
+	private readonly UserAddedEventHandler _handler;
 
-	public DeleteUserEventHandlerUnitTests()
+	public UserAddedEventHandlerUnitTests()
 	{
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create(User);
