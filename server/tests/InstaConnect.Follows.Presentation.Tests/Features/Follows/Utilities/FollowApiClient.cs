@@ -9,12 +9,12 @@ using InstaConnect.Follows.Presentation.Tests.Features.Follows.Abstractions;
 
 namespace InstaConnect.Follows.Presentation.Tests.Features.Follows.Utilities;
 
-internal class FollowClient : IFollowClient
+internal class FollowApiClient : IFollowApiClient
 {
 	private readonly HttpClient _httpClient;
 	private readonly IBaseAccessTokenGenerator _baseAccessTokenGenerator;
 
-	public FollowClient(
+	public FollowApiClient(
 		HttpClient httpClient,
 		IBaseAccessTokenGenerator baseAccessTokenGenerator)
 	{
