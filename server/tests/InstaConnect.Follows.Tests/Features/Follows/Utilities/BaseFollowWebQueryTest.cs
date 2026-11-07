@@ -1,8 +1,10 @@
-namespace InstaConnect.Follows.Tests.Features.Common.Utilities;
+using InstaConnect.Follows.Tests.Features.Common.Utilities;
 
-public abstract class BaseFollowsWebQueryTest : BaseFollowsWebTest
+namespace InstaConnect.Follows.Tests.Features.Follows.Utilities;
+
+public abstract class BaseFollowWebQueryTest : BaseFollowWebTest
 {
-	protected BaseFollowsWebQueryTest(FollowsWebApplicationFactory webApplicationFactory)
+	protected BaseFollowWebQueryTest(FollowsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 	}
