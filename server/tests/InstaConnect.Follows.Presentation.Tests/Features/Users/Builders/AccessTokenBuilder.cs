@@ -3,12 +3,9 @@ using System.Text.Json;
 
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Domain.Features.AccessTokens.Utilities;
-using InstaConnect.Common.Domain.Features.Common.Extensions;
-using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using InstaConnect.Common.Tests.Features.DataAttributes.RoleCollections.Base;
-using InstaConnect.Follows.Domain.Features.Users.Models.Entities;
 
-namespace InstaConnect.Follows.Presentation.Tests.Functional.Features.Users.Builders;
+namespace InstaConnect.Follows.Presentation.Tests.Features.Users.Builders;
 
 public class AccessTokenBuilder
 {
