@@ -27,9 +27,9 @@ public static class WebApplicationExtensions
 		{
 			await application.UseDatabaseInitializerAsync(cancellationToken);
 
-			await application.StartAsync(cancellationToken);
-
 			await application.UseDatabaseSeederAsync(cancellationToken);
+
+			await application.StartAsync(cancellationToken);
 
 			await application.WaitForShutdownAsync(cancellationToken);
 		}
