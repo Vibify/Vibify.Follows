@@ -24,7 +24,7 @@ public class FollowQueryController : ApiController
 	}
 
 	// GET: api/followers/5f0f2dd0-e957-4d72-8141-767a36fc6e95/follows
-	[HttpGet]
+	[HttpGet(Name = FollowRouteNames.GetAll)]
 	public async Task<ActionResult<GetAllFollowsApiResponse>> GetAllAsync(
 		GetAllFollowsApiRequest request,
 		CancellationToken cancellationToken)
@@ -37,7 +37,7 @@ public class FollowQueryController : ApiController
 	}
 
 	// GET: api/followers/5f0f2dd0-e957-4d72-8141-767a36fc6e95/follows/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpGet(FollowRoutes.Id)]
+	[HttpGet(FollowRoutes.Id, Name = FollowRouteNames.GetById)]
 	public async Task<ActionResult<GetFollowByIdApiResponse>> GetByIdAsync(
 		GetFollowByIdApiRequest request,
 		CancellationToken cancellationToken)

@@ -26,7 +26,7 @@ public class FollowCommandController : ApiController
 	}
 
 	// POST: api/followers/current/follows
-	[HttpPost]
+	[HttpPost(Name = FollowRouteNames.Add)]
 	[Authorize]
 	public async Task<ActionResult<AddFollowApiResponse>> AddAsync(
 		AddFollowApiRequest request,
@@ -40,7 +40,7 @@ public class FollowCommandController : ApiController
 	}
 
 	// DELETE: api/followers/current/follows/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpDelete(FollowRoutes.Id)]
+	[HttpDelete(FollowRoutes.Id, Name = FollowRouteNames.DeleteCurrent)]
 	[Authorize]
 	public async Task<ActionResult> DeleteCurrentAsync(
 		DeleteCurrentFollowApiRequest request,
