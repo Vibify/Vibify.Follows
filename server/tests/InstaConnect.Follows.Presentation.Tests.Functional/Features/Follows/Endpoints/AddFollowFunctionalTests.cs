@@ -176,7 +176,7 @@ public class AddFollowFunctionalTests : BaseFollowPresentationCommandFunctionalT
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenFollowAlreadyExists()
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenFollowAlreadyExists()
 	{
 		// Arrange
 		await ServiceScope.AddAsync(Follow, CancellationToken);
@@ -185,12 +185,12 @@ public class AddFollowFunctionalTests : BaseFollowPresentationCommandFunctionalT
 		var response = await ApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenFollowAlreadyExistsAndFollowerIdIsInvalid(
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenFollowAlreadyExistsAndFollowerIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -202,12 +202,12 @@ public class AddFollowFunctionalTests : BaseFollowPresentationCommandFunctionalT
 		var response = await ApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenFollowAlreadyExistsAndFollowingIdIsInvalid(
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenFollowAlreadyExistsAndFollowingIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -218,7 +218,7 @@ public class AddFollowFunctionalTests : BaseFollowPresentationCommandFunctionalT
 		var response = await ApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Fact]

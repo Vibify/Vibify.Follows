@@ -99,7 +99,7 @@ public static class FollowProblemDetailsAssertions
 			Func<TRequest, string> idPropertyExpression,
 			Func<TRequest, string> userIdPropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyConflict(
 				FollowExceptionErrorMessages.GetAlreadyExistsMessage(
 					new(
 						new(idPropertyExpression(request)),
