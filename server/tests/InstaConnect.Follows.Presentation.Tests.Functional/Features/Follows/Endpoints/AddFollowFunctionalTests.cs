@@ -45,6 +45,16 @@ public class AddFollowFunctionalTests : BaseFollowPresentationCommandFunctionalT
 		response.ShouldBeUnauthorized();
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await ApiClient.AddProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
 	[Theory]
 	[UserIdEmptyData]
 	[UserIdTooShortData]

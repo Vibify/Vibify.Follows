@@ -47,6 +47,16 @@ public class DeleteCurrentFollowFunctionalTests : BaseFollowPresentationCommandF
 		response.ShouldBeUnauthorized();
 	}
 
+	[Fact]
+	public async Task DeleteCurrentAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await ApiClient.DeleteCurrentProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
 	[Theory]
 	[UserIdEmptyData]
 	[UserIdTooShortData]
