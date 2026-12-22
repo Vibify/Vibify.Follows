@@ -83,10 +83,5 @@ internal class FollowPresentationMappings : IRegister
 				  src.TotalCount,
 				  src.HasNextPage,
 				  src.HasPreviousPage));
-
-		config.NewConfig<AddFollowApiResponse, AddFollowRouteApiResponse>()
-			.ConstructUsing(src => new(
-				src.Response.FollowerId,
-				src.Response.FollowingId));
 	}
 }
