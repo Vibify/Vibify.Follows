@@ -1,10 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
+
 using Vibify.Follows.Application.Features.Follows.Commands.Add;
 using Vibify.Follows.Application.Features.Follows.Commands.Delete;
 using Vibify.Follows.Presentation.Features.Follows.Models.Requests;
 using Vibify.Follows.Presentation.Features.Follows.Models.Responses;
 using Vibify.Follows.Presentation.Features.Follows.Utilities;
-
-using Microsoft.AspNetCore.Authorization;
 
 namespace Vibify.Follows.Presentation.Features.Follows.Controllers.v1;
 

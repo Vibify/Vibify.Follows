@@ -1,12 +1,12 @@
+using MassTransit;
+
+using Microsoft.Extensions.Configuration;
+
 using Vibify.Common.Infrastructure.Features.Events.Extensions;
 using Vibify.Common.Infrastructure.Features.Events.Utilities;
 using Vibify.Follows.Infrastructure.Features.Users.EventHandlers;
 using Vibify.Follows.Infrastructure.Features.Users.Models.Options;
 using Vibify.Identity.Events.Features.Users;
-
-using MassTransit;
-
-using Microsoft.Extensions.Configuration;
 
 namespace Vibify.Follows.Infrastructure.Features.Common.Extensions;
 

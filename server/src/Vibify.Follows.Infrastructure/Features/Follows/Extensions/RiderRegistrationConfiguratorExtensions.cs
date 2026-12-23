@@ -1,7 +1,7 @@
+using MassTransit;
+
 using Vibify.Common.Infrastructure.Features.Events.Extensions;
 using Vibify.Follows.Events.Features.Follows;
-
-using MassTransit;
 
 namespace Vibify.Follows.Infrastructure.Features.Follows.Extensions;
 

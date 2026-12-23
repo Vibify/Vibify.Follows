@@ -1,6 +1,6 @@
-using Vibify.Follows.Domain.Features.Follows.Models.Responses;
-
 using Microsoft.Extensions.DependencyInjection;
+
+using Vibify.Follows.Domain.Features.Follows.Models.Responses;
 
 namespace Vibify.Follows.Infrastructure.Tests.Features.Follows.Utilities;
 

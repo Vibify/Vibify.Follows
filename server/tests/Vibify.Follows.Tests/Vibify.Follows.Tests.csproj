@@ -1,10 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\src\Services\Follows\Vibify.Follows.Domain\Vibify.Follows.Domain.csproj" />
-    <ProjectReference Include="..\..\..\..\src\Services\Follows\Vibify.Follows.Infrastructure\Vibify.Follows.Infrastructure.csproj" />
-    <ProjectReference Include="..\..\..\..\src\Services\Follows\Vibify.Follows.Presentation\Vibify.Follows.Presentation.csproj" />
-    <ProjectReference Include="..\..\..\Common\Vibify.Common.Tests\Vibify.Common.Tests.csproj" />
+    <PackageReference Include="Vibify.Common.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Vibify.Follows.Domain\Vibify.Follows.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Vibify.Follows.Infrastructure\Vibify.Follows.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Vibify.Follows.Presentation\Vibify.Follows.Presentation.csproj" />
   </ItemGroup>
 
   <ItemGroup Label="Users">

@@ -1,7 +1,3 @@
-using Vibify.Common.Tests.Features.Extensions;
-using Vibify.Follows.Infrastructure.Features.Common.Extensions;
-using Vibify.Follows.Infrastructure.Features.Common.Utilities;
-
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -9,6 +5,10 @@ using Microsoft.AspNetCore.TestHost;
 using Testcontainers.Kafka;
 using Testcontainers.MongoDb;
 using Testcontainers.Redis;
+
+using Vibify.Common.Tests.Features.Extensions;
+using Vibify.Follows.Infrastructure.Features.Common.Extensions;
+using Vibify.Follows.Infrastructure.Features.Common.Utilities;
 
 namespace Vibify.Follows.Tests.Features.Common.Utilities;
 

@@ -1,3 +1,6 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+
 using Vibify.Common.Domain.Features.Mappers.Extensions;
 using Vibify.Common.Domain.Features.Validations.Extensions;
 using Vibify.Common.Infrastructure.Features.AccessTokens.Extensions;
@@ -13,9 +16,6 @@ using Vibify.Common.Infrastructure.Features.Telemetries.Extensions;
 using Vibify.Follows.Infrastructure.Features.Common.Utilities;
 using Vibify.Follows.Infrastructure.Features.Follows.Extensions;
 using Vibify.Follows.Infrastructure.Features.Users.Extensions;
-
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
 
 namespace Vibify.Follows.Infrastructure.Features.Common.Extensions;
 

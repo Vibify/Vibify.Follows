@@ -1,10 +1,10 @@
+using MassTransit;
+
 using Vibify.Common.Application.Features.Requests.Abstractions;
 using Vibify.Common.Domain.Features.Mappers.Abstractions;
 using Vibify.Common.Infrastructure.Features.Events.Abstractions;
 using Vibify.Follows.Application.Features.Users.Commands.Delete;
 using Vibify.Identity.Events.Features.Users;
-
-using MassTransit;
 
 namespace Vibify.Follows.Infrastructure.Features.Users.EventHandlers;
 

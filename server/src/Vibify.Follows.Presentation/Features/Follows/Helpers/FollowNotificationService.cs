@@ -1,7 +1,7 @@
+using Microsoft.AspNetCore.SignalR;
+
 using Vibify.Follows.Domain.Features.Follows.Abstractions;
 using Vibify.Follows.Presentation.Features.Follows.Abstractions;
-
-using Microsoft.AspNetCore.SignalR;
 
 namespace Vibify.Follows.Presentation.Features.Follows.Helpers;
 
