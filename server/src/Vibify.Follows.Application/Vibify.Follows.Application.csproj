@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Application\Vibify.Common.Application.csproj" />
+    <ProjectReference Include="..\Vibify.Follows.Domain\Vibify.Follows.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Follows.Application.Features.Users.Extensions" />
+    <Using Include="Vibify.Follows.Application.Features.Users.Models" />
+  </ItemGroup>
+
+  <ItemGroup Label="Follows">
+    <Using Include="Vibify.Follows.Application.Features.Follows.Models" />
+    <Using Include="Vibify.Follows.Domain.Features.Follows.Abstractions" />
+    <Using Include="Vibify.Follows.Domain.Features.Follows.Models.Requests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Domain.Tests\Vibify.Common.Domain.Tests.csproj" />
+    <ProjectReference Include="..\Vibify.Follows.Tests\Vibify.Follows.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Follows.Domain.Features.Users.Abstractions" />
+    <Using Include="Vibify.Follows.Domain.Features.Users.Models.Entities" />
+    <Using Include="Vibify.Follows.Domain.Features.Users.Models.Requests" />
+    <Using Include="Vibify.Follows.Domain.Features.Users.Models.ValueObjects" />
+    <Using Include="Vibify.Follows.Domain.Tests.Features.Users.Assertions" />
+    <Using Include="Vibify.Follows.Domain.Tests.Features.Users.Utilities" />
+    <Using Include="Vibify.Follows.Tests.Features.Users.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Follows">
+    <Using Include="Vibify.Follows.Domain.Features.Follows.Abstractions" />
+    <Using Include="Vibify.Follows.Domain.Features.Follows.Models.Entities" />
+    <Using Include="Vibify.Follows.Domain.Features.Follows.Models.Requests" />
+    <Using Include="Vibify.Follows.Domain.Features.Follows.Models.ValueObjects" />
+    <Using Include="Vibify.Follows.Tests.Features.Follows.Utilities" />
+  </ItemGroup>
+
+</Project>

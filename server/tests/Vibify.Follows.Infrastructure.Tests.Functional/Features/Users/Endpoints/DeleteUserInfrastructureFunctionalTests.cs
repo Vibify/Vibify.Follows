@@ -1,0 +1,179 @@
+using Vibify.Common.Tests.Features.Assertions;
+using Vibify.Common.Tests.Features.DataAttributes.Strings.Base;
+using Vibify.Follows.Infrastructure.Tests.Features.Users.Assertions;
+using Vibify.Follows.Infrastructure.Tests.Features.Users.Builders;
+using Vibify.Follows.Infrastructure.Tests.Functional.Features.Users.Utilities;
+using Vibify.Follows.Tests.Features.Common.Utilities;
+using Vibify.Follows.Tests.Features.Follows.Utilities;
+using Vibify.Follows.Tests.Features.Users.Assertions;
+using Vibify.Follows.Tests.Features.Users.DataAttributes.Id;
+using Vibify.Follows.Tests.Features.Users.Utilities;
+using Vibify.Identity.Events.Features.Users;
+
+namespace Vibify.Follows.Infrastructure.Tests.Functional.Features.Users.Endpoints;
+
+public class DeleteUserInfrastructureFunctionalTests : BaseUserInfrastructureCommandFunctionalTest
+{
+	private readonly UserDeletedEventRequestBuilderFactory _requestBuilderFactory;
+	private readonly UserDeletedEventRequestBuilder _requestBuilder;
+	private readonly UserDeletedEventRequest _request;
+
+	public DeleteUserInfrastructureFunctionalTests(FollowsWebApplicationFactory webApplicationFactory)
+		: base(webApplicationFactory)
+	{
+		_requestBuilderFactory = new();
+		_requestBuilder = _requestBuilderFactory.Create(Follower);
+		_request = _requestBuilder.Build();
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupDeleteUserAsync(
+			Follower,
+			Following,
+			Follows,
+			CancellationToken);
+		await base.InitializeAsync();
+	}
+
+	[Theory]
+	[UserIdNullData]
+	[UserIdEmptyData]
+	[UserIdTooShortData]
+	[UserIdTooLongData]
+	public async Task PublishAsync_ShouldFaultUserDeletedEvent_WhenIdIsInvalid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await EventPublisher.PublishAsync(request, CancellationToken);
+		var eventRequest = await UserEventClient.FaultedDeletedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request);
+	}
+
+	[Fact]
+	public async Task PublishAsync_ShouldFaultUserDeletedEvent_WhenUserNotFound()
+	{
+		// Arrange
+		await ServiceScope.DeleteAsync(Follower, CancellationToken);
+
+		// Act
+		await EventPublisher.PublishAsync(_request, CancellationToken);
+		var eventRequest = await UserEventClient.FaultedDeletedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(_request);
+	}
+
+	[Fact]
+	public async Task PublishAsync_ShouldConsumeUserDeletedEvent_WhenRequestIsValid()
+	{
+		// Act
+		await EventPublisher.PublishAsync(_request, CancellationToken);
+		var eventRequest = await UserEventClient.ConsumedDeletedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(_request);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task PublishAsync_ShouldConsumeUserDeletedEvent_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await EventPublisher.PublishAsync(request, CancellationToken);
+		var eventRequest = await UserEventClient.ConsumedDeletedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request);
+	}
+
+	[Fact]
+	public async Task PublishAsync_ShouldDeleteUser_WhenRequestIsValid()
+	{
+		// Act
+		await EventPublisher.PublishAsync(_request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
+
+		// Assert
+		user.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task PublishAsync_ShouldDeleteUser_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await EventPublisher.PublishAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
+
+		// Assert
+		user.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task PublishAsync_ShouldDeleteUserFollowFollowers_WhenRequestIsValid()
+	{
+		// Act
+		await EventPublisher.PublishAsync(_request, CancellationToken);
+		var userFollowFollowers = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowerIds, CancellationToken);
+
+		// Assert
+		userFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task PublishAsync_ShouldDeleteUserFollowFollowers_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await EventPublisher.PublishAsync(request, CancellationToken);
+		var userFollowFollowers = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowerIds, CancellationToken);
+
+		// Assert
+		userFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task PublishAsync_ShouldDeleteUserFollowFollowings_WhenRequestIsValid()
+	{
+		// Act
+		await EventPublisher.PublishAsync(_request, CancellationToken);
+		var userFollowFollowings = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowingIds, CancellationToken);
+
+		// Assert
+		userFollowFollowings.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task PublishAsync_ShouldDeleteUserFollowFollowings_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await EventPublisher.PublishAsync(request, CancellationToken);
+		var userFollowFollowings = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowingIds, CancellationToken);
+
+		// Assert
+		userFollowFollowings.ShouldBeEmpty();
+	}
+}

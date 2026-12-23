@@ -1,0 +1,29 @@
+using Vibify.Common.Application.Features.Requests.Abstractions;
+using Vibify.Common.Domain.Features.Mappers.Abstractions;
+using Vibify.Common.Infrastructure.Features.Events.Abstractions;
+using Vibify.Follows.Application.Features.Users.Commands.Delete;
+using Vibify.Identity.Events.Features.Users;
+
+using MassTransit;
+
+namespace Vibify.Follows.Infrastructure.Features.Users.EventHandlers;
+
+public class UserDeletedEventHandler : IEventHandler<UserDeletedEventRequest>
+{
+	private readonly IApplicationMapper _mapper;
+	private readonly IApplicationSender _sender;
+
+	public UserDeletedEventHandler(
+		IApplicationMapper mapper,
+		IApplicationSender sender)
+	{
+		_mapper = mapper;
+		_sender = sender;
+	}
+
+	public async Task Consume(ConsumeContext<UserDeletedEventRequest> context)
+	{
+		var request = _mapper.Map<DeleteUserCommandRequest>(context.Message);
+		await _sender.SendAsync(request, context.CancellationToken);
+	}
+}

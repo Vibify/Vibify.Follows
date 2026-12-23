@@ -1,8 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\..\src\Services\Follows\InstaConnect.Follows.Infrastructure\InstaConnect.Follows.Infrastructure.csproj" />
-    <ProjectReference Include="..\InstaConnect.Follows.Infrastructure.Tests\InstaConnect.Follows.Infrastructure.Tests.csproj" />
-  </ItemGroup>
-
-</Project>

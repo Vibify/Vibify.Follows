@@ -1,0 +1,11 @@
+using Vibify.Follows.Domain.Features.Users.Abstractions;
+
+namespace Vibify.Follows.Application.Tests.Features.Users.Utilities;
+
+public static class UserApplicationMockFactory
+{
+	public static IUserCommandService CreateCommandService()
+	{
+		return Mocker.Mock<IUserCommandService>();
+	}
+}

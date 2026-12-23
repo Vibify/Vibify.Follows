@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\Services\Follows\Vibify.Follows.Presentation\Vibify.Follows.Presentation.csproj" />
+    <ProjectReference Include="..\Vibify.Follows.Presentation.Tests\Vibify.Follows.Presentation.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Follows">
+    <Using Include="Vibify.Follows.Presentation.Features.Follows.Controllers.v1" />
+    <Using Include="Vibify.Follows.Presentation.Features.Follows.Models.Requests" />
+    <Using Include="Vibify.Follows.Presentation.Tests.Features.Follows.Assertions" />
+    <Using Include="Vibify.Follows.Presentation.Tests.Features.Follows.Builders" />
+    <Using Include="Vibify.Follows.Presentation.Tests.Unit.Features.Follows.Utilities" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,49 @@
+using Vibify.Follows.Domain.Features.Follows.Abstractions;
+using Vibify.Follows.Infrastructure.Features.Common.Extensions;
+using Vibify.Follows.Infrastructure.Features.Follows.Helpers.Repositories;
+using Vibify.Follows.Infrastructure.Features.Follows.Models.Options;
+
+namespace Vibify.Follows.Infrastructure.Features.Follows.Extensions;
+
+internal static class ServiceCollectionExtensions
+{
+	extension(IServiceCollection serviceCollection)
+	{
+		internal IServiceCollection AddFollowServices()
+		{
+			const string CollectionName = "follows";
+
+			serviceCollection
+				.AddImplementationsOf<IFollowIncluder>(FollowsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IFollowsSortTermer>(FollowsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IFollowsForFollowingSortTermer>(FollowsInfrastructureReference.Assembly);
+
+			serviceCollection.AddValidatedOptions<FollowCacheOptions>(FollowCacheOptions.SectionName);
+
+			serviceCollection.AddCollection<Follow, FollowId>(CollectionName);
+
+			serviceCollection
+				.Decorate<IFollowQueryRepository, FollowCacheQueryRepository>()
+				.Decorate<IFollowCommandRepository, FollowCacheCommandRepository>();
+
+			BsonClassMap.TryRegisterClassMap<Follow>(cm =>
+			{
+				cm.MapIdMember(c => c.Id);
+
+				cm.MapMember(c => c.Id);
+				cm.MapDateTimeMember(c => c.CreatedAtUtc);
+
+				cm.MapMemberWithoutSerialization(c => c.Follower);
+				cm.MapMemberWithoutSerialization(c => c.Following);
+
+				cm.MapCreator(c => new Follow(
+					c.Id,
+					c.CreatedAtUtc));
+
+				cm.IgnoreExtraElements();
+			});
+
+			return serviceCollection;
+		}
+	}
+}

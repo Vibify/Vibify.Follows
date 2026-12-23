@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vibify.Follows.Domain.Tests\Vibify.Follows.Domain.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Follows">
+    <Using Include="Vibify.Follows.Domain.Features.Follows.Helpers" />
+    <Using Include="Vibify.Follows.Domain.Features.Follows.Models.Requests" />
+    <Using Include="Vibify.Follows.Domain.Tests.Features.Follows.Assertions" />
+    <Using Include="Vibify.Follows.Domain.Tests.Features.Follows.Builders" />
+    <Using Include="Vibify.Follows.Domain.Tests.Features.Follows.Utilities" />
+    <Using Include="Vibify.Follows.Domain.Tests.Unit.Features.Follows.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Follows.Domain.Tests.Features.Users.Utilities" />
+  </ItemGroup>
+
+</Project>

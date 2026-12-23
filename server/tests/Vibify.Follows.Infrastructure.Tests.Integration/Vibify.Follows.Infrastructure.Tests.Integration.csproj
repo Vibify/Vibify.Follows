@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\Services\Follows\Vibify.Follows.Infrastructure\Vibify.Follows.Infrastructure.csproj" />
+    <ProjectReference Include="..\Vibify.Follows.Infrastructure.Tests\Vibify.Follows.Infrastructure.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="Vibify.Follows.Tests.Features.Common.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Follows.Domain.Features.Users.Models.Requests" />
+    <Using Include="Vibify.Follows.Infrastructure.Tests.Features.Users.Assertions" />
+    <Using Include="Vibify.Follows.Infrastructure.Tests.Integration.Features.Users.Utilities" />
+    <Using Include="Vibify.Follows.Tests.Features.Users.Builders" />
+    <Using Include="Vibify.Follows.Tests.Features.Users.DataAttributes.Id" />
+    <Using Include="Vibify.Follows.Tests.Features.Users.DataAttributes.Name" />
+    <Using Include="Vibify.Follows.Tests.Features.Users.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Follows">
+    <Using Include="Vibify.Follows.Domain.Features.Follows.Models.Requests" />
+    <Using Include="Vibify.Follows.Infrastructure.Tests.Features.Follows.Assertions" />
+    <Using Include="Vibify.Follows.Infrastructure.Tests.Integration.Features.Follows.Utilities" />
+    <Using Include="Vibify.Follows.Tests.Features.Follows.Utilities" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,35 @@
+namespace Vibify.Follows.Domain.Features.Follows.Abstractions;
+
+public interface IFollowQueryRepository
+{
+	public Task<ICollection<FollowResponse>> GetAllAsync(
+		FollowsFilterQuery filter,
+		FollowsSortingQuery sorting,
+		FollowsPaginationQuery pagination,
+		CurrentUserQuery currentUser,
+		CancellationToken cancellationToken);
+
+	public Task<ICollection<FollowResponse>> GetAllForFollowingAsync(
+		FollowsForFollowingFilterQuery filter,
+		FollowsForFollowingSortingQuery sorting,
+		FollowsPaginationQuery pagination,
+		CurrentUserQuery currentUser,
+		CancellationToken cancellationToken);
+
+	public Task<long> GetTotalCountAsync(
+		FollowsFilterQuery filter,
+		CancellationToken cancellationToken);
+
+	public Task<long> GetTotalCountForFollowingAsync(
+		FollowsForFollowingFilterQuery filter,
+		CancellationToken cancellationToken);
+
+	public Task<FollowResponse?> GetByIdAsync(
+		FollowId id,
+		CurrentUserQuery currentUser,
+		CancellationToken cancellationToken);
+
+	public Task<bool> ExistsByIdAsync(
+		FollowId id,
+		CancellationToken cancellationToken);
+}
